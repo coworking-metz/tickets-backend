@@ -38,6 +38,8 @@ import {
   getMemberAuditTrail,
   getMemberCapabilities,
   getMemberActivityCoverage,
+  getMemberAttendanceAnalytics,
+  getMemberUsageAnalytics,
   getMemberDevices,
   getMemberInfos,
   getMemberMemberships,
@@ -120,6 +122,9 @@ app.get('/api/members/attributes', w(multiAuth), w(ensureAdmin), w(getMemberAttr
 app.get('/api/members/:userId', w(multiAuth), w(ensureAccess), w(getMemberInfos))
 app.put('/api/members/:userId', express.json(), w(multiAuth), w(ensureAdmin), w(updateMember))
 app.get('/api/members/:userId/audit', w(multiAuth), w(ensureAdmin), w(getMemberAuditTrail))
+
+app.get('/api/members/:userId/analytics/usage', w(multiAuth), w(ensureAccess), w(getMemberUsageAnalytics))
+app.get('/api/members/:userId/analytics/attendance', w(multiAuth), w(ensureAccess), w(getMemberAttendanceAnalytics))
 
 app.get('/api/members/:userId/activity', w(multiAuth), w(ensureAccess), w(getMemberActivityCoverage))
 app.post('/api/members/:userId/activity', express.json(), w(multiAuth), w(ensureAdmin), w(addMemberActivity))
