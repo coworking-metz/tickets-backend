@@ -32,6 +32,7 @@ import {
   getAllAuditEvents,
   getAllMembers,
   getCurrentMembers,
+  getOnboardingsToday,
   getFlag,
   getMacAddressesLegacy,
   getMemberAuditTrail,
@@ -153,6 +154,7 @@ app.put('/api/members/:userId/mac-addresses', express.json(), w(multiAuth), w(en
 app.get('/api/voting-members', w(multiAuth), w(ensureAdmin), w(getVotingMembers))
 app.get('/api/users-stats', w(multiAuth), w(ensureAdmin), w(getUsersStats))
 app.get('/api/current-members', w(multiAuth), w(getCurrentMembers))
+app.get('/api/onboardings/today', w(multiAuth), w(ensureAdmin), w(getOnboardingsToday))
 
 /* Audit */
 app.get('/api/audit', w(multiAuth), w(ensureAdmin), w(getAllAuditEvents))
