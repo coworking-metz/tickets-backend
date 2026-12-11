@@ -12,6 +12,7 @@
     "database:restore": "docker exec -i tickets-backend-mongodb /usr/bin/mongorestore --nsInclude=\"tickets.*\" --gzip --archive < ./$(ls -1t archives/*.mongoarchive.gz | head -n 1)",
     "database:sync": "npm run database:fetch && npm run database:clean && npm run database:restore",
     "onboarding:import": "node scripts/import-onboardings.js",
+    "orders:sync": "node scripts/sync-orders.js",
     "lint": "xo",
     "lint:format": "xo --fix",
     "test": "ava"

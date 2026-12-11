@@ -32,6 +32,8 @@ import {
   getAllAuditEvents,
   getAllMembers,
   getCurrentMembers,
+  getNomads,
+  getNomadsToday,
   getOnboardingsToday,
   getFlag,
   getMacAddressesLegacy,
@@ -155,6 +157,8 @@ app.get('/api/voting-members', w(multiAuth), w(ensureAdmin), w(getVotingMembers)
 app.get('/api/users-stats', w(multiAuth), w(ensureAdmin), w(getUsersStats))
 app.get('/api/current-members', w(multiAuth), w(getCurrentMembers))
 app.get('/api/onboardings/today', w(multiAuth), w(ensureAdmin), w(getOnboardingsToday))
+app.get('/api/nomads/today', w(multiAuth), w(ensureAdmin), w(getNomadsToday))
+app.get('/api/nomads', w(multiAuth), w(ensureAdmin), w(getNomads))
 
 /* Audit */
 app.get('/api/audit', w(multiAuth), w(ensureAdmin), w(getAllAuditEvents))
