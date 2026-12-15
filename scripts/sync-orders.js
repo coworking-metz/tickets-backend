@@ -28,6 +28,7 @@ import {getOrders} from '../lib/util/wordpress.js'
 
 const apply = process.argv.includes('--apply')
 const onlyNomads = process.argv.includes('--nomads')
+const listUnknown = process.argv.includes('--list-unknown')
 const sinceIndex = process.argv.indexOf('--since')
 const since = sinceIndex > 0 ? process.argv[sinceIndex + 1] : '2024-05-01'
 
@@ -66,6 +67,10 @@ try {
 
       if (!member) {
         stats.unknownMember++
+        if (listUnknown) {
+          console.log(`unknown buyer wp#${order.wpUserId} ${order.orderReference} ${order.status} ${day}: ${lines.map(line => `${line.productType}${line.nomad ? '(nomad)' : ''} x${line.quantity}`).join(', ')}`)
+        }
+
         continue
       }
 
