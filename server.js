@@ -9,7 +9,7 @@ import express from 'express'
 import createHttpError from 'http-errors'
 import morgan from 'morgan'
 
-import errorHandler from './lib/util/error-handler.js'
+import {ErrorCode, errorHandler} from './lib/util/errors.js'
 import mongo from './lib/util/mongo.js'
 import {setupPassport} from './lib/util/passport.js'
 import w from './lib/util/w.js'
@@ -101,7 +101,7 @@ app.param('userId', w(async (req, res, next) => {
   }
 
   if (!req.rawUser) {
-    throw createHttpError(404, 'User not found')
+    throw createHttpError(404, {code: ErrorCode.MEMBER_NOT_FOUND})
   }
 
   next()
@@ -179,7 +179,7 @@ app.post('/api/interphone', w(multiAuth), w(ensureAccess), express.json(), w(unl
 
 app.post('/api/parking', w(multiAuth), w(ensureAccess), w(async (req, res) => {
   if (!req.isAdmin && !req.user?.capabilities.includes('PARKING_ACCESS')) {
-    throw createHttpError(403, 'Accès insuffisant pour ouvrir la barrière')
+    throw createHttpError(403, {code: ErrorCode.PARKING_GATE_FORBIDDEN})
   }
 
   const {openedAt} = await openParkingBarrier().catch(error => {
