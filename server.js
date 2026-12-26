@@ -236,6 +236,14 @@ app.use(errorHandler)
 
 const port = process.env.PORT || 8000
 
+if (process.env.ON_PREMISE_IPS) {
+  setInterval(() => {
+    Member.remindMembersWithUndetectedDevices().catch(error => {
+      console.error('Unable to remind members with undetected devices', error)
+    })
+  }, 15 * 60 * 1000)
+}
+
 app.listen(port, () => {
   logListenUrls(port)
 })
